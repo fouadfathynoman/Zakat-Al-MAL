@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakat Al-MAL زكاه المال</title>
+    <link rel="icon" href="https://www.umrelief.org/wp-content/uploads/2025/01/What-is-Zakat-al-Mal.jpg" type="image/y-icon">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            width: 100%;
+            margin: auto;
+            height: 100vh;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            align-content: center;
+            justify-content: center;
+            background-color: #eee;
+            /*background-image: url(https://www.umrelief.org/wp-content/uploads/2025/01/What-is-Zakat-al-Mal.jpg);
+            background-size: 1000px;
+            background-repeat: no-repeat;
+            background-position: center; */
+        }
+        .title {
+            width: 100%;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        form {
+            width: 50%;
+            min-height: 35vh;
+            max-height: 70vh;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        legend { 
+            display: flex;
+            flex-wrap: wrap;
+            border: 1px solid gray ;
+            border-radius: 30px;
+            min-width: 250px;
+            max-width: 400px;
+            width: fit-content;
+            padding: 30px;
+            margin: auto;
+        }
+        label {
+            width: 30%;
+            padding: 4px;
+            margin: auto;
+            font-size: 21px;
+            font-weight: 500;
+        }
+        input {
+            width: 60%;
+            height: 3vh;
+            border-width: 1px;
+            border-color: transparent transparent black transparent;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        input:focus{
+            outline: none;
+        }
+        #percent {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            width: 60%;
+            height: 3vh;
+            padding: 1px 2px;
+            text-align: start;
+            border-bottom: 1px solid black;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        #result {
+            width: 80%;
+            margin: auto;
+            text-align: center;
+            font-weight: 900;
+            padding: 10px 0 10px 10px ;
+        }
+        button {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            transition: 0.9s;
+            background-color: #fff;
+            width: 40%;
+            margin: auto;
+            height: 6vh;
+            border: 0.4px solid #fff;
+            outline: none;
+            font-size: 20px;
+            font-weight: bolder;
+        }
+        button:hover {
+            border: none;
+            background-color: #333333;
+            color: #eee;
+        }
+        footer{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: auto;
+            position: fixed;
+            bottom: 2px;
+            left: 0;
+            background-color: #333333;
+            height: 2vh;
+            padding: 10px;
+            color: #eee;
+            direction: ltr;
+        }
+        footer .mylogo{
+            color: #eee;
+            width: 50%;
+            font-size: 14px;
+            text-align: center;
+            text-transform: capitalize
+        }
+        footer .mylogo a {
+            color: #eee;
+        }
+        footer .mylogo a:hover {
+            color: blue;
+            transition: 1000ms;
+        }
+    </style>
+</head>
+    
+<body>
+    <h1 class="title">أدخل مبلغ الإجمالى لحساب ذكاه المال الخاصه بك </h1>
+    <form action="" method="#">
+        <legend>
+            <label for="price">السعر :</label>
+            <input type="number" name="price" id="price">
+            <label for="percent">النسبه :</label>
+            <p id="percent"> 2.5% </p>
+            <button class="">أحسب</button>
+            <p id="result"></p>
+        </legend>
+    </form>
+    <h2 class="title">ربنا يتقبل منا ومنكم صالح الأعمال</h2>
+
+    <footer>
+        <div class="mylogo">
+            <a href="https://fo2sh821.github.io/My-Protofil" target="_blank">Design by fo2sh </a>
+            &nbsp;©
+        </div>
+    </footer>
+
+    <script>
+        let price = document.getElementById('price');
+        let percent = 0.025 ;
+        let form = document.querySelector('form');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // نمنع ارسال الفورم (منع الريلود)
+            if (isNaN(parseFloat(price.value))) {
+                result.textContent = 'من فضلك أدخل رقم صالح';
+                return;
+            }
+            
+            let resalet = parseFloat(price.value) * percent;
+            result.textContent = `زكاة الفطر المستحقة: ${resalet} جنيه`;
+            console.log(`زكاة الفطر: ${resalet}`);
+            console.log(typeof(resalet))
+        });
+    </script>
+</body>
+</html>
